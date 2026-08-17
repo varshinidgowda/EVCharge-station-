@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EVCharge | Smart EV Charging</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <span class="logo-icon">⚡</span>
+            EV<span>Charge</span>
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#stations">Find Chargers</a>
+            <a href="#bookings">My Bookings</a>
+        </nav>
+
+        <button class="nav-button" onclick="scrollToStations()">
+            Find a Charger
+        </button>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">⚡ Smart charging made simple</div>
+
+            <h1>
+                Charge your journey.
+                <span>Drive the future.</span>
+            </h1>
+
+            <p>
+                Discover nearby EV charging stations, check live availability,
+                and book your charging slot in seconds.
+            </p>
+
+            <div class="hero-buttons">
+                <button class="primary-button" onclick="scrollToStations()">
+                    Find Charging Station →
+                </button>
+
+                <button class="secondary-button" onclick="scrollToBookings()">
+                    My Bookings
+                </button>
+            </div>
+
+            <div class="hero-trust">
+                <div>
+                    <strong>24/7</strong>
+                    <small>Charging Access</small>
+                </div>
+
+                <div>
+                    <strong>Fast</strong>
+                    <small>Booking System</small>
+                </div>
+
+                <div>
+                    <strong>100%</strong>
+                    <small>Digital</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-card">
+            <div class="floating-card top-card">
+                <span>🟢</span>
+                <div>
+                    <strong>Charging available</strong>
+                    <small>Book your slot now</small>
+                </div>
+            </div>
+
+            <img
+    src="https://ekoenergetyka.com/wp-content/uploads/2024/11/0c35a37fd2f68539d3ab30d7a1e7222d10534ade8beef1f0c71024313b91c70d-1-1024x683.png"
+    alt="Electric vehicle charging"
+    class="hero-image"
+>
+
+            <div class="floating-card bottom-card">
+                <div class="mini-icon">📍</div>
+                <div>
+                    <strong>EVCharge Network</strong>
+                    <small>Available across Karnataka</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="dashboard-section">
+        <div class="dashboard-grid">
+            <div class="stat-card">
+                <div class="stat-icon">⚡</div>
+                <div>
+                    <span>Total Stations</span>
+                    <strong id="totalStations">0</strong>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">✓</div>
+                <div>
+                    <span>Available Now</span>
+                    <strong id="availableStations">0</strong>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon blue">📅</div>
+                <div>
+                    <span>Active Bookings</span>
+                    <strong id="activeBookings">0</strong>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon purple">♻</div>
+                <div>
+                    <span>Smart Mobility</span>
+                    <strong>100%</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="stations" class="stations-section">
+        <div class="section-heading">
+            <div>
+                <span class="section-label">CHARGING NETWORK</span>
+                <h2>Find your charging station</h2>
+                <p>Search and filter available charging stations near you.</p>
+            </div>
+        </div>
+
+        <div class="filter-box">
+            <div class="search-container">
+                <span>🔍</span>
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search station or location..."
+                >
+            </div>
+
+            <select id="typeFilter">
+                <option value="All">All Charging Types</option>
+                <option value="DC Fast">DC Fast</option>
+                <option value="Ultra Fast">Ultra Fast</option>
+                <option value="Fast AC">Fast AC</option>
+                <option value="Standard AC">Standard AC</option>
+            </select>
+
+            <select id="statusFilter">
+                <option value="All">All Status</option>
+                <option value="Available">Available</option>
+                <option value="Busy">Busy</option>
+            </select>
+
+            <button class="filter-button" onclick="loadStations()">
+                Apply Filters
+            </button>
+        </div>
+
+        <div id="stationGrid" class="station-grid"></div>
+    </section>
+
+    <section id="bookings" class="booking-section">
+        <div class="section-heading">
+            <div>
+                <span class="section-label">YOUR JOURNEY</span>
+                <h2>My charging bookings</h2>
+                <p>Manage your upcoming charging sessions.</p>
+            </div>
+        </div>
+
+        <div id="bookingList" class="booking-list"></div>
+    </section>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <button class="close-button" onclick="closeModal()">×</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast">
+        <span id="toastIcon">✓</span>
+        <span id="toastMessage">Success</span>
+    </div>
+
+    <footer>
+        <div class="footer-logo">⚡ EVCharge</div>
+        <p>Smart charging for a cleaner tomorrow.</p>
+        <span>© 2026 EVCharge. Academic Capstone Project.</span>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

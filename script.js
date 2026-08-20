@@ -72,16 +72,16 @@ async function loadStations() {
         stationGrid.innerHTML += `
             <div class="station-card">
                 <div class="station-image">
-                    <span>⚡</span>
+    <img src="${station.image}" alt="${station.name}" width="300">
 
-                    <div class="station-status ${
-                        station.status === "Available"
-                            ? "available"
-                            : "busy"
-                    }">
-                        ${station.status}
-                    </div>
-                </div>
+    <div class="station-status ${
+        station.status === "Available"
+            ? "available"
+            : "busy"
+    }">
+        ${station.status}
+    </div>
+</div>
 
                 <div class="station-info">
                     <h3>${station.name}</h3>
